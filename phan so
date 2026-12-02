@@ -1,0 +1,113 @@
+
+#include <iostream>
+#include<math.h>
+using namespace std;
+class phanSo{
+    int tu,mau;
+    public:
+    void rutGon(){
+        if(tu==0){//tim ucln cua tu va mau
+            mau==1;//chia ca tu va mau cho ucln
+            return;//chuan hoa de mau so luon duong
+        }
+        int a=abs(tu);
+        int b=abs(mau);
+        while(b!=0){
+            int r=a%b;
+            a=b;
+            b=r;
+        }
+        tu/=a;
+        mau/=a;
+        if(mau<0){//Neu mau am thi chuyen dau sang tu
+            tu=-tu;
+            mau=-mau;
+        }
+    }
+    phanSo(){
+        tu=0;//default
+        mau=1;
+    }
+    phanSo(int t=0;int m=1){//co tham so
+        tu=t;
+        mau=(m==0?1:m);
+        rutGon();
+    }
+     // toan tu cong+
+    phanSo operator+(const phanSo&ps)const{
+        return phanSo(tu*ps.mau+ps.tu*mau,mau*ps.mau);
+    }
+    //toan tu tru
+    phanSo operator-(const phanSo&ps)const{
+        return phanSo(tu*ps.mau-ps.tu*mau,mau*ps.mau);
+    }
+    //toan tu nhan
+    phanSo operator*(const phanSo&ps)const{
+        return phanSo(tu*ps.tu,mau*ps.mau);
+    }
+    //toan tu chia
+    //kiem tra phan so chia co tu so bang 0 hay khong
+    phanSo operator/(const phanSo&ps)const{
+        if(ps.tu==0){
+            cout<<"Loi:Khong the chia cho phan so khong\n";
+            return phanSo();
+        }
+        return phanSo(tu*ps.mau,mau*ps.tu);
+    }
+    ///////////////////////////////
+    //kiem tra 2  phan so bang nhau
+    bool operator==(const phanSo&ps)const{
+        return tu==ps.tu && mau==ps.mau;
+    }
+    //kiem tra lon hon 
+    bool operator>(const phanSo&ps)const{
+        return (long long)tu*ps.mau>(long long )ps.tu*mau;
+    }
+    //kiem tra nho hon
+    bool operator<(const phanSo&ps)const{
+        return(long long)tu*ps.mau<(long long)ps.tu*mau;
+    }
+    // kiem tra khac nhau
+    bool operator!=(const phanSo&ps)const{
+        return !(*this==ps);
+    }
+    ////////////////
+    //toan tu tang hau to 
+    ///luu gia tri cu sau do tang phan so len 
+    //tra ve gia tri truoc khi tang
+    phanSo&operator++(){
+        tu+=mau;
+        rutGon();
+        return*this;
+    }
+    phanSo&operator++(int){
+        phanSo temp=*this;
+        tu+=mau;
+        rutGon();
+        return temp;
+    }
+    ///toan tu giam tien toan
+    //giam phan so di 1 don vi 
+    phanSo&operator--(){
+        tu-=mau;
+        rutGon();
+        return*this;
+    }
+    phanSo&operator--(int){
+        phanSo temp=*this;
+        tu-=mau;
+        rutGon();
+        return temp;
+    }
+    ////////////////////
+    friend istream&operator>>(istream&is,phanSo&ps){
+        cout<<"Nhap tu so: ";
+        is>>ps.tu;
+        do{
+            cout<<"Nhap"
+        }
+    }
+    friend ostream&operator<<(ostream&os,phanSo&ps);
+}
+
+
