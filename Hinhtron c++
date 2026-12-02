@@ -1,0 +1,84 @@
+
+#include <iostream>
+#include<math.h>
+using namespace std;
+class HinhTron{
+    int x,y;
+    float r;
+public:
+HinhTron(){
+    x=0;
+    y=0;
+    r=0;
+}
+float dientich(){
+    return (r*r*3.14);
+}
+friend istream&operator>>(istream&is,HinhTron&ht);
+friend ostream&operator<<(ostream&os,HinhTron&ht);
+bool kiemtra(int xA,int yA){
+    return(sqrt((xA-x)*(xA-x)+(yA-y)*(yA-y))>r);
+}
+friend void sapxep(HinhTron HT[],int n);
+};
+istream&operator>>(istream&is,HinhTron&ht){
+    cout<<"Nhap diem x: ";is>>ht.x;
+    cout<<"Nhap diem y: ";is>>ht.y;
+    cout<<"Nhap ban kinh: ";is>>ht.r;
+    return is;
+}
+ostream&operator<<(ostream&os,HinhTron&ht){
+   os<<"Toa do tam(x= "<<ht.x<<",y= "<<ht.y<<")"<<endl;
+    os<<"r= "<<ht.r<<endl;
+    return os;
+}
+void sapxep(HinhTron HT[],int n){
+    int i,j;
+    for(i=0;i<n-1;i++){
+        for(j=0;j<n-1-i;j++){
+            if(HT[j].dientich()<HT[j+1].dientich()){
+                HinhTron temp=HT[j];
+                HT[j]=HT[j+1];
+                HT[j+1]=temp;
+            }
+        }
+    }
+}
+int main(){
+    HinhTron HT[100];
+    int n;
+    int i,j;
+    int xA,yA;
+    cout<<"Nhap so luong duong tron: ";cin>>n;
+    cout<<"Nhap du lieu cho cac duong tron\n";
+    for(i=0;i<n;i++){
+        cout<<"\nDuong tron thu "<<i+1<<":"<<endl;
+        cin>>HT[i];
+    } 
+    cout<<"Cac duong tron vua nhap===\n";
+    for(i=0;i<n;i++){
+        cout<<"\nDuong tron thu "<<i+1<<":"<<endl;
+        cout<<HT[i];
+        cout<<"\nDien tich: "<<HT[i].dientich()<<endl;
+    }
+    sapxep(HT,n);
+    cout<<"Danh sach hinh tron giam dan theo dien tich====\n";
+    for(i=0;i<n;i++){
+       cout<<"\nDuong tron thu "<<i+1<<":"<<endl;
+       cout<<HT[i];
+       cout<<"\nDien tich: "<<HT[i].dientich()<<endl;
+    }
+    cout<<"Nhap toa do diem A ====\n";
+    cout<<"xA= ";cin>>xA;
+    cout<<"yA= ";cin>>yA;
+    cout<<"\n10% duong tron co dien tich lon nhat va khong chua diem da nhap\n";
+    for(i=0;i<n*0.1;i++)
+    {
+        if(HT[i].kiemtra(xA,yA)){
+            cout<<"\nDuong tron thu "<<i+1<<":";
+            cout<<HT[i];
+            cout<<"\nDien tich: "<<HT[i].dientich();
+        }
+    }
+}
+
